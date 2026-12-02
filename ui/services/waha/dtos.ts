@@ -218,6 +218,8 @@ export interface ChatWootConversationsConfig {
     status?: ConversationStatus[] | null;
     // process message.ack events to mark ChatWoot conversations as read
     markAsRead?: boolean;
+    // mark ChatWoot conversation as read when you reply from the phone
+    markAsReadOnPhoneReply?: boolean;
     syncMessageStatus?: boolean;
     // how to mirror messages sent from WhatsApp (not by ChatWoot): private note or public outgoing message
     outgoing?: ChatWootOutgoingMode;
