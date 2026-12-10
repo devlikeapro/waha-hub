@@ -63,6 +63,7 @@ const getDefaults = (): ChatWootAppConfig => ({
     markAsReadOnPhoneReply: true,
     // on for apps created from the dashboard, API default stays off
     syncMessageStatus: props.isNewApp,
+    emojiReplyAsReaction: true,
     outgoing: 'private-note' as ChatWootOutgoingMode,
     highDefinitionMediaMode: 'private-note' as ChatWootHighDefinitionMediaMode,
   }
@@ -372,6 +373,23 @@ async function loadLocales() {
           offIcon="pi pi-times"
           :onLabel="t('apps.chatwoot.conversations.syncMessageStatus.on')"
           :offLabel="t('apps.chatwoot.conversations.syncMessageStatus.off')"
+      />
+    </div>
+
+    <div class="field">
+      <label class="block mb-2">
+        {{ t('apps.chatwoot.conversations.emojiReplyAsReaction.label') }}
+        <i
+            class="pi pi-info-circle"
+            v-tooltip="t('apps.chatwoot.conversations.emojiReplyAsReaction.tooltip')"
+        />
+      </label>
+      <ToggleButton
+          v-model="config.conversations.emojiReplyAsReaction"
+          onIcon="pi pi-check"
+          offIcon="pi pi-times"
+          :onLabel="t('apps.chatwoot.conversations.emojiReplyAsReaction.on')"
+          :offLabel="t('apps.chatwoot.conversations.emojiReplyAsReaction.off')"
       />
     </div>
 

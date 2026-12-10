@@ -223,6 +223,8 @@ export interface ChatWootConversationsConfig {
     // mark ChatWoot conversation as read when you reply from the phone
     markAsReadOnPhoneReply?: boolean;
     syncMessageStatus?: boolean;
+    // send an agent reply that is a single emoji as a WhatsApp reaction to the replied-to message
+    emojiReplyAsReaction?: boolean;
     // how to mirror messages sent from WhatsApp (not by ChatWoot): private note or public outgoing message
     outgoing?: ChatWootOutgoingMode;
     // how to show the HD copy of a photo or video: private note or message reply, or skip it
