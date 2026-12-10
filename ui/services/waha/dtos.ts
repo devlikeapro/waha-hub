@@ -211,6 +211,8 @@ export type ConversationStatus = 'open' | 'pending' | 'snoozed' | 'resolved';
 
 export type ChatWootOutgoingMode = 'private-note' | 'message';
 
+export type ChatWootHighDefinitionMediaMode = 'private-note' | 'message' | 'skip';
+
 export interface ChatWootConversationsConfig {
     // required
     sort: ConversationSort;
@@ -223,6 +225,8 @@ export interface ChatWootConversationsConfig {
     syncMessageStatus?: boolean;
     // how to mirror messages sent from WhatsApp (not by ChatWoot): private note or public outgoing message
     outgoing?: ChatWootOutgoingMode;
+    // how to show the HD copy of a photo or video: private note or message reply, or skip it
+    highDefinitionMediaMode?: ChatWootHighDefinitionMediaMode;
 }
 
 export interface CallsAppChannelConfig {

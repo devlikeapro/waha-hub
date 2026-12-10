@@ -8,6 +8,7 @@ import {
   ConversationSort,
   ConversationStatus,
   ChatWootOutgoingMode,
+  ChatWootHighDefinitionMediaMode,
   ChatWootConversationsConfig
 } from '../../services/waha/dtos';
 import useShowToastOnResult from '../../composables/useShowToastOnResult';
@@ -63,6 +64,7 @@ const getDefaults = (): ChatWootAppConfig => ({
     // on for apps created from the dashboard, API default stays off
     syncMessageStatus: props.isNewApp,
     outgoing: 'private-note' as ChatWootOutgoingMode,
+    highDefinitionMediaMode: 'private-note' as ChatWootHighDefinitionMediaMode,
   }
 });
 
@@ -99,6 +101,21 @@ const conversationSortOptions = [
 const conversationOutgoingOptions = [
   {label: t('apps.chatwoot.conversations.outgoing.privateNote'), value: 'private-note' as ChatWootOutgoingMode},
   {label: t('apps.chatwoot.conversations.outgoing.message'), value: 'message' as ChatWootOutgoingMode},
+];
+
+const conversationHighDefinitionMediaOptions = [
+  {
+    label: t('apps.chatwoot.conversations.highDefinitionMediaMode.privateNote'),
+    value: 'private-note' as ChatWootHighDefinitionMediaMode,
+  },
+  {
+    label: t('apps.chatwoot.conversations.highDefinitionMediaMode.message'),
+    value: 'message' as ChatWootHighDefinitionMediaMode,
+  },
+  {
+    label: t('apps.chatwoot.conversations.highDefinitionMediaMode.skip'),
+    value: 'skip' as ChatWootHighDefinitionMediaMode,
+  },
 ];
 
 const conversationStatusOptions = [
@@ -370,6 +387,23 @@ async function loadLocales() {
           id="conversations-outgoing"
           v-model="config.conversations.outgoing"
           :options="conversationOutgoingOptions"
+          optionLabel="label"
+          optionValue="value"
+      />
+    </div>
+
+    <div class="field">
+      <label for="conversations-high-definition-media-mode">
+        {{ t('apps.chatwoot.conversations.highDefinitionMediaMode.label') }}
+        <i
+            class="pi pi-info-circle"
+            v-tooltip="t('apps.chatwoot.conversations.highDefinitionMediaMode.tooltip')"
+        />
+      </label>
+      <Dropdown
+          id="conversations-high-definition-media-mode"
+          v-model="config.conversations.highDefinitionMediaMode"
+          :options="conversationHighDefinitionMediaOptions"
           optionLabel="label"
           optionValue="value"
       />
