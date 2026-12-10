@@ -71,6 +71,7 @@ export default defineNuxtConfig({
             { code: 'hi', name: '🇮🇳 हिंदी (Hindi)', file: 'hi.json' },
             { code: 'ur', name: '🇵🇰 اردو (Urdu)', file: 'ur.json' },
             { code: 'pa', name: '🇵🇰 ਪੰਜਾਬੀ (Punjabi)', file: 'pa.json' },
+            { code: 'ms', name: '🇲🇾 Bahasa Melayu (Malay)', file: 'ms.json' },
             { code: 'de', name: '🇩🇪 Deutsch (German)', file: 'de.json' },
             { code: 'fr', name: '🇫🇷 Français (French)', file: 'fr.json' },
             { code: 'zh', name: '🇨🇳 简体中文 (Chinese)', file: 'zh.json' },
