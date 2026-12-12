@@ -71,6 +71,7 @@ export default defineNuxtConfig({
             { code: 'fr', name: '🇫🇷 Français (French)', file: 'fr.json' },
             { code: 'de', name: '🇩🇪 Deutsch (German)', file: 'de.json' },
             { code: 'zh', name: '🇨🇳 简体中文 (Chinese)', file: 'zh.json' },
+            { code: 'zh-TW', name: '🇹🇼 繁體中文（台灣） (Traditional Chinese)', file: 'zh-TW.json' },
             { code: 'ar', name: '🇦🇪 العربية (Arabic)', file: 'ar.json' },
             { code: 'bn', name: '🇧🇩 বাংলা (Bengali)', file: 'bn.json' },
             { code: 'fa', name: '🇮🇷 فارسی (Persian)', file: 'fa.json' },
