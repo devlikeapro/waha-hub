@@ -2,6 +2,7 @@
 export default defineNuxtConfig({
     typescript: false,
     devtools: {enabled: true},
+    devServer: {port: 3001},
     ssr: false,
     runtimeConfig: {
         public: {
