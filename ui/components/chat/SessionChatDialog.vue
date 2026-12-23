@@ -18,7 +18,10 @@ const session = defineModel("session");
 
 const toast = useToast();
 const store = useServerStore()
-const mergeOverview = ref(true)
+// none | pn | lid - which id to show for merged @lid and @c.us chats
+const mergeMode = ref('lid')
+const mergeOverview = computed(() => mergeMode.value !== 'none')
+const chatAddressing = computed(() => mergeOverview.value ? mergeMode.value : undefined)
 const chats = ref([])
 const pending = ref(false)
 const chatsOffset = ref(0)
@@ -34,6 +37,7 @@ async function refreshChats() {
         10,
         undefined,
         mergeOverview.value,
+        chatAddressing.value,
     )
     chats.value = data || []
   } finally {
@@ -52,6 +56,7 @@ async function loadMoreChats() {
         10,
         nextOffset,
         mergeOverview.value,
+        chatAddressing.value,
     )
     if (data && data.length > 0) {
       chatsOffset.value = nextOffset
@@ -294,8 +299,8 @@ async function loadEarlyMessages() {
   }
 }
 
-function onMergeToggle(value) {
-  mergeOverview.value = value
+function onMergeChange(value) {
+  mergeMode.value = value
   refreshChats()
 }
 
@@ -303,7 +308,7 @@ function initializeDialog() {
   if (!session.value?.server?.id || !session.value?.name) {
     return;
   }
-  mergeOverview.value = true
+  mergeMode.value = 'lid'
   chatIdAliases = new Map()
   stopClient()
   startClient()
@@ -451,12 +456,12 @@ const showPromo = ref(false)
             :pending="pending"
             :serverId="session.server.id"
             :sessionName="session.name"
-            :merge="mergeOverview"
+            :merge="mergeMode"
             :loadMoreChats="loadMoreChats"
             :loadingMoreChats="loadingMoreChats"
             @click-on-chat="clickOnChat"
             @refresh-chats="refreshChats"
-            @update:merge="onMergeToggle"
+            @update:merge="onMergeChange"
         ></ChatList>
       </SplitterPanel>
       <SplitterPanel :size=70 class="flex flex-column gap-2 justify-content-between p-2">

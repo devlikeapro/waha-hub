@@ -288,8 +288,9 @@ export const useServerStore = defineStore('serverStore', () => {
                                     limit: number,
                                     offset?: number,
                                     merge?: boolean,
+                                    addressing?: string,
     ): Promise<string> {
-        return wahaAPI.getChatsOverview(serverId, sessionName, limit, offset, merge)
+        return wahaAPI.getChatsOverview(serverId, sessionName, limit, offset, merge, addressing)
     }
 
     async function getChatsMessages(

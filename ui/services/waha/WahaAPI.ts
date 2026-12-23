@@ -252,13 +252,16 @@ export class WahaAPI {
         });
     }
 
-    getChatsOverview(serverId: ServerId, sessionName: string, limit, offset?: number, merge?: boolean): Promise<any> {
+    getChatsOverview(serverId: ServerId, sessionName: string, limit, offset?: number, merge?: boolean, addressing?: string): Promise<any> {
         const params: Record<string, any> = {limit: limit}
         if (offset !== undefined) {
             params.offset = offset
         }
         if (merge !== undefined) {
             params.merge = merge
+        }
+        if (addressing !== undefined) {
+            params.addressing = addressing
         }
         return this.api.call(serverId, {
             method: 'GET',

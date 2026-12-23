@@ -3,8 +3,8 @@ const props = defineProps({
       chats: Array,
       pending: Boolean,
       merge: {
-        type: Boolean,
-        default: true,
+        type: String,
+        default: 'lid',
       },
       loadMoreChats: Function,
       loadingMoreChats: Boolean,
@@ -15,6 +15,14 @@ const props = defineProps({
 const emit = defineEmits(['clickOnChat',
   'refreshChats',
   'update:merge'
+])
+
+const {t} = useI18n()
+
+const mergeOptions = computed(() => [
+  {label: t('chat.mergeNone'), value: 'none'},
+  {label: 'pn', value: 'pn'},
+  {label: 'lid', value: 'lid'},
 ])
 
 </script>
@@ -47,9 +55,14 @@ const emit = defineEmits(['clickOnChat',
             >
               <i class="pi pi-object-ungroup text-sm"></i>
               <span class="font-medium text-sm">{{ $t('chat.mergeToggleLabel') }}</span>
-              <InputSwitch
+              <SelectButton
                   :modelValue="props.merge"
                   @update:modelValue="value => emit('update:merge', value)"
+                  :options="mergeOptions"
+                  optionLabel="label"
+                  optionValue="value"
+                  :allowEmpty="false"
+                  :pt="{button: {class: 'py-1 px-2 text-sm'}}"
               />
             </div>
           </div>
