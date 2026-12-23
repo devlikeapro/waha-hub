@@ -2,12 +2,14 @@
 import {useI18n} from "vue-i18n";
 import {FilterMatchMode} from "primevue/api";
 import ContactChip from "../sessions/ContactChip.vue";
+import ChatAbout from "./ChatAbout.vue";
 import {useI18nDate} from "../../composables/useI18nDate";
 
 const props = defineProps({
   chat: Object,
   serverId: String,
   sessionName: String,
+  labels: Object,
 })
 const visible = defineModel("visible")
 
@@ -16,8 +18,11 @@ const toast = useToast()
 const store = useServerStore()
 const {formatChatTimestamp} = useI18nDate()
 
+const isGroup = computed(() => !!props.chat?.id?.endsWith('@g.us'))
+
 const activeIndex = ref(0)
 const loading = ref(false)
+const loaded = ref(false)
 const participants = ref([])
 const tags = ref([])
 const membersFilters = ref({
@@ -29,6 +34,7 @@ const tagsFilters = ref({
 
 async function load() {
   loading.value = true
+  loaded.value = true
   try {
     const [members, memberTags] = await Promise.all([
       store.getGroupParticipants(props.serverId, props.sessionName, props.chat.id),
@@ -55,7 +61,14 @@ watch(visible, (isVisible) => {
   tagsFilters.value.global.value = null
   participants.value = []
   tags.value = []
-  load()
+  loaded.value = false
+})
+
+// Load participants only when one of the group tabs is opened
+watch(activeIndex, (index) => {
+  if (index > 0 && !loaded.value) {
+    load()
+  }
 })
 </script>
 
@@ -76,6 +89,18 @@ watch(visible, (isVisible) => {
     </template>
     <TabView v-model:activeIndex="activeIndex">
       <TabPanel>
+        <template #header>
+          <i class="pi pi-info-circle mr-2"></i>
+          {{ t('chat.about.tab') }}
+        </template>
+        <ChatAbout
+            :chat="chat"
+            :serverId="serverId"
+            :sessionName="sessionName"
+            :labels="labels"
+        />
+      </TabPanel>
+      <TabPanel v-if="isGroup">
         <template #header>
           <i class="pi pi-users mr-2"></i>
           {{ t('chat.group.participantsTab') }}
@@ -122,7 +147,7 @@ watch(visible, (isVisible) => {
           </Column>
         </DataTable>
       </TabPanel>
-      <TabPanel>
+      <TabPanel v-if="isGroup">
         <template #header>
           <i class="pi pi-tag mr-2"></i>
           {{ t('chat.group.participantTagsTab') }}

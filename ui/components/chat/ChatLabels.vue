@@ -7,10 +7,12 @@ const props = defineProps({
   serverId: String,
   sessionName: String,
   chatId: String,
+  // useChatLabels() result - pass it to share labels between components
+  state: Object,
   editable: Boolean,
 })
 
-const {labels, allLabels, saving, loadAll, has, add, remove} = useChatLabels(
+const {labels, allLabels, saving, loadAll, has, add, remove} = props.state ?? useChatLabels(
     toRef(props, 'serverId'),
     toRef(props, 'sessionName'),
     toRef(props, 'chatId'),

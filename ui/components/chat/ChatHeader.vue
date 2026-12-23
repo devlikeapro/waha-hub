@@ -11,26 +11,25 @@ const props = defineProps({
 
 import ContactChip from "../sessions/ContactChip.vue";
 import ChatLabels from "./ChatLabels.vue";
-import GroupInfoDialog from "./GroupInfoDialog.vue";
+import ChatInfoDialog from "./ChatInfoDialog.vue";
 import {useI18n} from "vue-i18n";
 
 const {t} = useI18n()
-const isGroup = computed(() => !!props.chat?.id?.endsWith('@g.us'))
-const showGroupInfo = ref(false)
-
-function openGroupInfo() {
-  if (!isGroup.value) return
-  showGroupInfo.value = true
-}
+const showInfo = ref(false)
+const labels = useChatLabels(
+    toRef(props, 'serverId'),
+    toRef(props, 'sessionName'),
+    computed(() => props.chat?.id),
+)
 </script>
 
 <template>
   <div class="chat-header my-2">
     <div class="chat-header-contact flex align-items-center gap-2 flex-wrap">
       <div
-          :class="{ 'cursor-pointer': isGroup }"
-          v-tooltip.bottom="isGroup ? t('chat.group.info') : undefined"
-          @click="openGroupInfo"
+          class="cursor-pointer"
+          v-tooltip.bottom="t('chat.info')"
+          @click="showInfo = true"
       >
         <ContactChip
             :id="chat.id"
@@ -38,19 +37,14 @@ function openGroupInfo() {
             :image="chat.picture"
         />
       </div>
-      <GroupInfoDialog
-          v-if="isGroup"
-          v-model:visible="showGroupInfo"
+      <ChatInfoDialog
+          v-model:visible="showInfo"
           :chat="chat"
           :serverId="serverId"
           :sessionName="sessionName"
+          :labels="labels"
       />
-      <ChatLabels
-          :serverId="serverId"
-          :sessionName="sessionName"
-          :chatId="chat.id"
-          editable
-      />
+      <ChatLabels :state="labels" editable/>
     </div>
     <div class="flex justify-content-center align-items-center">
       <RefreshButton
