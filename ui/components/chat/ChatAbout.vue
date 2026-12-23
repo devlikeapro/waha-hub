@@ -16,6 +16,7 @@ const store = useServerStore()
 const lid = ref(null)
 const phoneNumber = ref(null)
 const resolving = ref(false)
+const contactName = ref(null)
 
 const isGroup = computed(() => !!props.chat?.id?.endsWith('@g.us'))
 
@@ -61,7 +62,29 @@ async function resolve() {
   }
 }
 
-watch(() => props.chat?.id, resolve, {immediate: true})
+watch(() => props.chat?.id, async (id) => {
+  await resolve()
+  if (props.chat?.id === id) {
+    await resolveName()
+  }
+}, {immediate: true})
+
+// Participants come without a name, the contact can be saved under either id
+async function resolveName() {
+  const id = props.chat?.id
+  contactName.value = null
+  if (props.chat?.name) return
+  for (const contactId of [lid.value, phoneNumber.value].filter(Boolean)) {
+    try {
+      const contact = await store.getContact(props.serverId, props.sessionName, contactId)
+      if (props.chat?.id !== id) return
+      contactName.value = contact?.name || contact?.pushname || contact?.pushName || null
+    } catch (e) {
+      console.warn('Failed to fetch contact', contactId, e)
+    }
+    if (contactName.value) return
+  }
+}
 
 async function copy(value) {
   await navigator.clipboard.writeText(value)
@@ -76,7 +99,7 @@ async function copy(value) {
         shape="circle"
         class="chat-about-avatar"
     />
-    <div v-if="chat.name" class="text-xl font-bold text-center">{{ chat.name }}</div>
+    <div v-if="chat.name || contactName" class="text-xl font-bold text-center">{{ chat.name || contactName }}</div>
     <div class="card chat-about-info w-full px-4 py-3">
       <template v-for="row in rows" :key="row.label">
         <div class="text-color-secondary">{{ row.label }}</div>

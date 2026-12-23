@@ -1,5 +1,6 @@
 <script setup>
 import {sleep} from "../../services/utils";
+import ChatInfoDialog from "./ChatInfoDialog.vue";
 
 const props = defineProps({
   messages: Array,
@@ -9,9 +10,31 @@ const props = defineProps({
   serverId: String,
   sessionName: String,
   participantTags: Object,
+  participantPictures: Object,
   myTag: String,
   editMyTag: Function,
 })
+
+const participantId = ref(null)
+const showParticipant = ref(false)
+const participantLabels = useChatLabels(
+    toRef(props, 'serverId'),
+    toRef(props, 'sessionName'),
+    participantId,
+)
+const participant = computed(() => ({
+  id: participantId.value,
+  picture: props.participantPictures?.[participantId.value],
+}))
+
+function openParticipant(id) {
+  if (participantId.value === id) {
+    participantLabels.refresh()
+  }
+  participantId.value = id
+  showParticipant.value = true
+}
+
 const scroll = ref(null)
 const isLoadingEarlier = ref(false)
 
@@ -64,12 +87,22 @@ async function handleLoadEarlier() {
               :serverId="serverId"
               :sessionName="sessionName"
               :participantTags="participantTags"
+              :participantPicture="participantPictures?.[message.participant]"
+              @openParticipant="openParticipant"
               :myTag="myTag"
               :editMyTag="editMyTag"
           />
         </div>
       </template>
     </div>
+    <ChatInfoDialog
+        v-if="participantId"
+        v-model:visible="showParticipant"
+        :chat="participant"
+        :serverId="serverId"
+        :sessionName="sessionName"
+        :labels="participantLabels"
+    />
   </div>
 </template>
 

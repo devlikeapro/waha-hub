@@ -76,6 +76,23 @@ const myTag = ref(null)
 const showMyTagDialog = ref(false)
 const savingMyTag = ref(false)
 
+const {
+  pictures: participantPictures,
+  load: loadPictures,
+  reset: resetPictures,
+} = useProfilePictures(
+    computed(() => session.value?.server?.id),
+    computed(() => session.value?.name),
+)
+
+function fetchParticipantPictures() {
+  const participants = messages.value
+      .filter((message) => !message.fromMe && message.participant)
+      .map((message) => message.participant)
+  // Latest messages first
+  loadPictures(isGroupChat.value ? participants.reverse() : [])
+}
+
 // Tags are requested per participant, the engine resolves lid vs phone number itself
 async function fetchParticipantTags() {
   if (!isGroupChat.value) {
@@ -267,6 +284,7 @@ function fetchMessages() {
   ).then((data) => {
     messages.value = data.reverse()
     fetchParticipantTags()
+    fetchParticipantPictures()
   }).finally(() => {
         fetchingMessages.value = false
       }
@@ -291,6 +309,7 @@ async function loadEarlyMessages() {
       offset.value = nextOffset
       messages.value = [...data.reverse(), ...messages.value]
       fetchParticipantTags()
+      fetchParticipantPictures()
     } else {
       hasEarlierMessages.value = false
     }
@@ -310,6 +329,7 @@ function initializeDialog() {
   }
   mergeMode.value = 'lid'
   chatIdAliases = new Map()
+  resetPictures()
   stopClient()
   startClient()
   refreshChats()
@@ -329,6 +349,7 @@ watch(
       if (!isVisible) {
         selectedChat.value = null
         messages.value = []
+        resetPictures()
         stopClient()
         return
       }
@@ -487,6 +508,7 @@ const showPromo = ref(false)
                 :serverId="session.server.id"
                 :sessionName="session.name"
                 :participantTags="participantTags"
+                :participantPictures="participantPictures"
                 :myTag="myTag"
                 :editMyTag="isGroupChat ? editMyTag : undefined"
             ></ChatMessages>

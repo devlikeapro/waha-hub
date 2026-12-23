@@ -415,6 +415,10 @@ export const useServerStore = defineStore('serverStore', () => {
         return wahaAPI.getServerEnvironment(serverId, all)
     }
 
+    async function getContact(serverId: ServerId, sessionName: string, contactId: string): Promise<any> {
+        return wahaAPI.getContact(serverId, sessionName, contactId)
+    }
+
     async function getProfilePicture(serverId: ServerId, sessionName: string, contactId: string): Promise<string> {
         return wahaAPI.getProfilePicture(serverId, sessionName, contactId)
     }
@@ -542,6 +546,7 @@ export const useServerStore = defineStore('serverStore', () => {
         sendFile,
         sendText,
         getPairingCode,
+        getContact,
         getProfilePicture,
         getServerEnvironment,
         callServerAPI,

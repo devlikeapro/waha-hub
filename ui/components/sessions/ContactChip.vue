@@ -4,15 +4,17 @@ const props = defineProps({
   name: String,
   image: String,
   id2: String,
+  small: Boolean,
 })
 const ids = computed(() => {
-  const list = [props.id, props.id2]
+  // The id is already shown as a title in the small chip without a name
+  const list = props.small && !props.name ? [props.id2] : [props.id, props.id2]
   return list.filter(Boolean)
 })
 </script>
 
 <template>
-  <div class="contact-chip">
+  <div class="contact-chip" :class="{ 'contact-chip--small': small }">
     <Chip
         :label="id"
         :image="image"
@@ -40,8 +42,7 @@ const ids = computed(() => {
 
         <div class="contact-chip__info" data-pc-section="label">
           <b>{{ name || id }}</b>
-          <br/>
-          <div>
+          <div v-if="ids.length">
             <template v-for="id in ids" :key="id">
               <div class="p-text-secondary contact-chip__id">{{ id }}</div>
             </template>
@@ -116,5 +117,32 @@ const ids = computed(() => {
 .contact-chip :deep(.p-chip .p-chip-text) {
   margin-top: 0;
   margin-bottom: 0;
+}
+
+.contact-chip--small {
+  display: inline-block;
+  font-size: 0.8rem;
+
+  :deep(.p-chip) {
+    padding: 0.2rem 0.6rem 0.2rem 0.2rem;
+    border: 1px solid var(--surface-border);
+  }
+
+  .contact-chip__content {
+    gap: 0.4rem;
+  }
+
+  .contact-chip__avatar {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .contact-chip__avatar-icon {
+    font-size: 0.9rem;
+  }
+
+  .contact-chip__id {
+    font-size: 0.7rem;
+  }
 }
 </style>

@@ -480,6 +480,14 @@ export class WahaAPI {
         });
     }
 
+    getContact(serverId: ServerId, sessionName: string, contactId: string): Promise<any> {
+        return this.api.call(serverId, {
+            method: 'GET',
+            uri: `/api/contacts`,
+            params: {session: sessionName, contactId},
+        });
+    }
+
     getProfilePicture(serverId: ServerId, sessionName: string, contactId: string): Promise<string> {
         return this.api.call(serverId, {
             method: 'GET',

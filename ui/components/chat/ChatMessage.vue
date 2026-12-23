@@ -1,6 +1,7 @@
 <script setup>
 import {computed} from 'vue'
 import MessageAck from "./MessageAck.vue";
+import ContactChip from "../sessions/ContactChip.vue";
 import {useI18nDate} from '../../composables/useI18nDate'
 import JsonDataViewer from "../common/JsonDataViewer.vue";
 import InlineMessage from "primevue/inlinemessage";
@@ -15,9 +16,11 @@ const props = defineProps({
   serverId: String,
   sessionName: String,
   participantTags: Object,
+  participantPicture: String,
   myTag: String,
   editMyTag: Function,
 })
+const emit = defineEmits(['openParticipant'])
 
 const participantTag = computed(() => {
   if (!props.participantTags || !props.message?.participant) return null
@@ -226,7 +229,14 @@ onUnmounted(() => {
       <div>
         <!-- From -->
         <div v-if="!message.fromMe && message.participant">
-          <div class="p-text-secondary my-1" style="font-size: 0.9rem">{{ message.participant }}</div>
+          <ContactChip
+              small
+              :id="message.participant"
+              :image="participantPicture"
+              class="my-1 cursor-pointer"
+              v-tooltip.top="t('chat.info')"
+              @click="emit('openParticipant', message.participant)"
+          />
           <div v-if="participantTag" class="p-text-secondary my-1" style="font-size: 0.8rem">
             <span v-tooltip.top="t('chat.tags.memberTag')">{{ participantTag }}</span>
           </div>
