@@ -516,6 +516,7 @@
   "sessions.config.ignore.groups.title": "👥 Grup",
   "sessions.config.ignore.channels.title": "📢 Kanal",
   "sessions.config.ignore.broadcast.title": "📡 Broadcast",
+  "sessions.config.ignore.bots.title": "🤖 Bot",
   "sessions.config.ignore.tooltip": "Menyaring semua event obrolan dan tidak menyimpan pesan ke database. Anda masih dapat mengirim pesan ke obrolan tersebut melalui API, namun tanda terima pesan (event message.ack) tidak akan tersedia.",
   "sessions.proxy": "Proxy",
   "sessions.proxyOn": "Proxy Aktif",

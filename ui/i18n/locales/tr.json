@@ -516,6 +516,7 @@
   "sessions.config.ignore.groups.title": "👥 Gruplar",
   "sessions.config.ignore.channels.title": "📢 Kanallar",
   "sessions.config.ignore.broadcast.title": "📡 Broadcast",
+  "sessions.config.ignore.bots.title": "🤖 Botlar",
   "sessions.config.ignore.tooltip": "Tüm sohbet olaylarını filtreler ve mesajları veritabanında saklamaz. API üzerinden bu sohbetlere mesaj göndermeye devam edebilirsiniz, ancak mesaj onayları (message.ack olayı) mevcut olmayacaktır.",
   "sessions.proxy": "Proxy",
   "sessions.proxyOn": "Proxy Açık",

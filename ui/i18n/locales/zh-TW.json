@@ -566,6 +566,7 @@
   "sessions.config.ignore.groups.title": "👥 群組",
   "sessions.config.ignore.channels.title": "📢 頻道",
   "sessions.config.ignore.broadcast.title": "📡 廣播",
+  "sessions.config.ignore.bots.title": "🤖 機器人",
   "sessions.config.ignore.tooltip": "篩除所有這類聊天事件，且不將訊息存入資料庫。你仍可透過 API 向這些聊天室傳送訊息，但無法取得訊息送達確認（message.ack 事件）。",
   "sessions.proxy": "代理伺服器",
   "sessions.proxyOn": "代理伺服器：開啟",

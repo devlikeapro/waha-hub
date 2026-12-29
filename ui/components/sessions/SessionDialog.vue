@@ -47,6 +47,7 @@ const includeStatus = ref(!session.value.config?.ignore?.status)
 const includeGroups = ref(!session.value.config?.ignore?.groups)
 const includeChannels = ref(!session.value.config?.ignore?.channels)
 const includeBroadcast = ref(!session.value.config?.ignore?.broadcast)
+const includeBots = ref(!session.value.config?.ignore?.bots)
 
 watch(session, async (newSession, _) => {
   proxyEnabled.value = !!newSession?.config?.proxy?.server
@@ -57,6 +58,7 @@ watch(session, async (newSession, _) => {
   includeGroups.value = !newSession?.config?.ignore?.groups
   includeChannels.value = !newSession?.config?.ignore?.channels
   includeBroadcast.value = !newSession?.config?.ignore?.broadcast
+  includeBots.value = !newSession?.config?.ignore?.bots
   if (newSession?.config && isGOWS.value) {
     if (!newSession.config.gows) {
       newSession.config.gows = {storage: {}}
@@ -96,6 +98,7 @@ const sessionConfig = computed(
           groups: !includeGroups.value,
           channels: !includeChannels.value,
           broadcast: !includeBroadcast.value,
+          bots: !includeBots.value,
         }
       } else {
         config.ignore = undefined
@@ -518,7 +521,7 @@ async function copyRequest(event) {
       </div>
 
       <div v-if="chatsFilterEnabled" class="card mb-4">
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
           <ToggleButton
               v-model="includeStatus"
               id="include-status"
@@ -545,6 +548,13 @@ async function copyRequest(event) {
               id="include-broadcast"
               :onLabel="'' + t('sessions.config.ignore.broadcast.title') + ': ' + t('sessions.config.ignore.on')"
               :offLabel="'' + t('sessions.config.ignore.broadcast.title') + ': ' + t('sessions.config.ignore.off')"
+          >
+          </ToggleButton>
+          <ToggleButton
+              v-model="includeBots"
+              id="include-bots"
+              :onLabel="'' + t('sessions.config.ignore.bots.title') + ': ' + t('sessions.config.ignore.on')"
+              :offLabel="'' + t('sessions.config.ignore.bots.title') + ': ' + t('sessions.config.ignore.off')"
           >
           </ToggleButton>
         </div>

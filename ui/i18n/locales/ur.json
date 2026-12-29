@@ -516,6 +516,7 @@
   "sessions.config.ignore.groups.title": "👥 گروپس",
   "sessions.config.ignore.channels.title": "📢 چینلز",
   "sessions.config.ignore.broadcast.title": "📡 Broadcast",
+  "sessions.config.ignore.bots.title": "🤖 بوٹس",
   "sessions.config.ignore.tooltip": "تمام چیٹ ایونٹس کو فلٹر کرتا ہے اور پیغامات کو ڈیٹا بیس میں محفوظ نہیں کرتا۔ آپ اب بھی API کے ذریعے ان چیٹس کو پیغامات بھیج سکتے ہیں، لیکن پیغام کی تصدیقات (message.ack ایونٹ) دستیاب نہیں ہوں گی۔",
   "sessions.proxy": "پراکسی",
   "sessions.proxyOn": "پراکسی آن",

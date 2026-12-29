@@ -54,6 +54,7 @@ export interface IgnoreConfig {
     groups?: boolean,
     channels?: boolean,
     broadcast?: boolean,
+    bots?: boolean,
 }
 
 export interface SessionConfig {

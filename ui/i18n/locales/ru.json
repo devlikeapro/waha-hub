@@ -516,6 +516,7 @@
   "sessions.config.ignore.groups.title": "👥 Группы",
   "sessions.config.ignore.channels.title": "📢 Каналы",
   "sessions.config.ignore.broadcast.title": "📡 Broadcast",
+  "sessions.config.ignore.bots.title": "🤖 Боты",
   "sessions.config.ignore.tooltip": "Отфильтровывает все события чатов и не сохраняет сообщения в базе данных. Вы все еще можете отправлять сообщения в эти чаты через API, но подтверждения сообщений (событие message.ack) недоступны.",
   "sessions.proxy": "Прокси",
   "sessions.proxyOn": "Прокси Вкл",

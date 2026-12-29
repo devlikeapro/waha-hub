@@ -516,6 +516,7 @@
   "sessions.config.ignore.groups.title": "👥 Grupos",
   "sessions.config.ignore.channels.title": "📢 Canais",
   "sessions.config.ignore.broadcast.title": "📡 Broadcast",
+  "sessions.config.ignore.bots.title": "🤖 Bots",
   "sessions.config.ignore.tooltip": "Filtra todos os eventos de chat e não armazena mensagens no banco de dados. Você ainda pode enviar mensagens para esses chats via API, mas confirmações de mensagem (evento message.ack) não estarão disponíveis.",
   "sessions.proxy": "Proxy",
   "sessions.proxyOn": "Proxy Ativado",

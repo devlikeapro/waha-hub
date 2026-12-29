@@ -516,6 +516,7 @@
   "sessions.config.ignore.groups.title": "👥 المجموعات",
   "sessions.config.ignore.channels.title": "📢 القنوات",
   "sessions.config.ignore.broadcast.title": "📡 Broadcast",
+  "sessions.config.ignore.bots.title": "🤖 البوتات",
   "sessions.config.ignore.tooltip": "يقوم بتصفية جميع أحداث الدردشة ولا يخزن الرسائل في قاعدة البيانات. لا يزال بإمكانك إرسال الرسائل إلى هذه الدردشات عبر واجهة API، ولكن تأكيدات الرسائل (حدث message.ack) لن تكون متاحة.",
   "sessions.proxy": "البروكسي",
   "sessions.proxyOn": "البروكسي مفعل",

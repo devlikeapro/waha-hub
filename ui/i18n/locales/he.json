@@ -516,6 +516,7 @@
   "sessions.config.ignore.groups.title": "👥 קבוצות",
   "sessions.config.ignore.channels.title": "📢 ערוצים",
   "sessions.config.ignore.broadcast.title": "📡 Broadcast",
+  "sessions.config.ignore.bots.title": "🤖 בוטים",
   "sessions.config.ignore.tooltip": "מסנן את כל אירועי הצ'אט ואינו שומר הודעות במסד הנתונים. ניתן עדיין לשלוח הודעות לצ'אטים אלו דרך ה-API, אך אישורי מסירה (אירוע message.ack) לא יהיו זמינים.",
   "sessions.proxy": "פרוקסי",
   "sessions.proxyOn": "פרוקסי פעיל",

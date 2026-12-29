@@ -516,6 +516,7 @@
   "sessions.config.ignore.groups.title": "👥 समूह",
   "sessions.config.ignore.channels.title": "📢 चैनल",
   "sessions.config.ignore.broadcast.title": "📡 Broadcast",
+  "sessions.config.ignore.bots.title": "🤖 बॉट",
   "sessions.config.ignore.tooltip": "सभी चैट ईवेंट्स को फ़िल्टर करता है और संदेशों को डेटाबेस में संग्रहीत नहीं करता। आप अभी भी API के माध्यम से इन चैट्स को संदेश भेज सकते हैं, लेकिन संदेश पुष्टि (message.ack ईवेंट) उपलब्ध नहीं होगी।",
   "sessions.proxy": "प्रॉक्सी",
   "sessions.proxyOn": "प्रॉक्सी चालू",

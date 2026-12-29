@@ -516,6 +516,7 @@
   "sessions.config.ignore.groups.title": "👥 گروه‌ها",
   "sessions.config.ignore.channels.title": "📢 کانال‌ها",
   "sessions.config.ignore.broadcast.title": "📡 Broadcast",
+  "sessions.config.ignore.bots.title": "🤖 ربات‌ها",
   "sessions.config.ignore.tooltip": "همه رویدادهای چت را فیلتر می‌کند و پیام‌ها را در پایگاه‌داده ذخیره نمی‌کند. همچنان می‌توانید از طریق API به این چت‌ها پیام بفرستید، اما رسید پیام (رویداد message.ack) در دسترس نخواهد بود.",
   "sessions.proxy": "پراکسی",
   "sessions.proxyOn": "پراکسی روشن",

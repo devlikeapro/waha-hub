@@ -566,6 +566,7 @@
   "sessions.config.ignore.groups.title": "👥 Kumpulan",
   "sessions.config.ignore.channels.title": "📢 Saluran",
   "sessions.config.ignore.broadcast.title": "📡 Siaran",
+  "sessions.config.ignore.bots.title": "🤖 Bot",
   "sessions.config.ignore.tooltip": "Menapis keluar semua acara sembang dan tidak menyimpan mesej dalam pangkalan data. Anda masih boleh menghantar mesej ke sembang tersebut melalui API, tetapi pengakuan mesej (acara message.ack) tidak akan tersedia.",
   "sessions.proxy": "Proksi",
   "sessions.proxyOn": "Proksi Hidup",
